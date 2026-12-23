@@ -59,7 +59,7 @@ export default function AboutPage() {
             <div className="feature reveal">
               <div className="feature__icon"><Icon name="layers" /></div>
               <h3 className="feature__title">CRM and AI team</h3>
-              <p>WhatsApp CRM, RealtorBot and automatic follow-ups, so every enquiry is answered and tracked.</p>
+              <p>WhatsApp CRM, TalkTrack and automatic follow-ups, so every enquiry is answered and tracked.</p>
             </div>
             <div className="feature reveal">
               <div className="feature__icon"><Icon name="chart" /></div>

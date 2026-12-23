@@ -11,7 +11,7 @@ export const metadata = {
 };
 
 const FAQS = [
-  ['What can I contact you about?', 'Real estate marketing and lead generation, CRM and WhatsApp CRM, RealtorBot, feasibility studies, legal help and REIT advisory. You can also ask about the PropTech Convention or the PropTech Club.'],
+  ['What can I contact you about?', 'Real estate marketing and lead generation, CRM and WhatsApp CRM, TalkTrack, feasibility studies, legal help and REIT advisory. You can also ask about the PropTech Convention or the PropTech Club.'],
   ['Do you work with home buyers, or only with businesses?', 'Most of our work is with developers, builders and brokerages, but we also help buyers and investors with area reports and one-to-one property advice.'],
   ['Can overseas Pakistanis work with you?', 'Yes. We work with clients abroad over WhatsApp, email and video calls.'],
   ['How do I start?', `Fill in the form or call ${SITE.phone}. We will ask about your project and come back with a plan.`],

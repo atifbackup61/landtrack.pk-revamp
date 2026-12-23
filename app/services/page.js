@@ -7,7 +7,7 @@ import { SERVICE_PAGES } from '@/lib/service-pages';
 export const metadata = {
   title: 'PropTech Solutions & Real Estate Services in Pakistan',
   description:
-    'Real estate marketing, lead generation, WhatsApp CRM, RealtorBot, feasibility studies, legal help and REIT advisory from LandTrack.pk.',
+    'Real estate marketing, lead generation, WhatsApp CRM, TalkTrack, feasibility studies, legal help and REIT advisory from LandTrack.pk.',
   alternates: { canonical: '/services/' },
   openGraph: { url: '/services/' },
 };

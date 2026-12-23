@@ -8,7 +8,7 @@ import { SERVICES } from '@/lib/services';
 const FOOTER_SERVICES = [
   ['Lead Generation', 'real-estate-lead-generation'],
   // ['Feasibility Studies', 'feasibility-studies-market-intelligence'],
-  // ['RealtorBot (AI chatbot)', 'realtorbot-ai-sales-assistant'],
+  // ['TalkTrack (AI chatbot)', 'talktrack-ai-sales-assistant'],
   ['Legal Help', 'legal-help-property-transactions'],
   ['REIT Advisory', 'reit-advisory'],
 ].filter(([, slug]) => SERVICES.some((s) => s.slug === slug && !s.page));
