@@ -4,3 +4,7 @@ out/
 .cache/
 # Zipped builds made for uploading to the server
 *.zip
+
+# SMTP password files (never commit)
+smtp-config.php
+landtrack-smtp.php

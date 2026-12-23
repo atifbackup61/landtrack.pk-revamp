@@ -39,16 +39,26 @@ export default function LeadForm({ source = 'Website', defaultHelp = '', submitL
         SOURCE_DESCRIPTION: `${source} — ${window.location.href}`,
       },
     };
+    // Bots fill the hidden "website" field; drop those quietly.
+    if (v('website')) {
+      setStatus({ type: 'ok', msg: 'Thank you. Our team will contact you shortly.' });
+      return;
+    }
+    const mail = {
+      firstName: v('firstName'), lastName: v('lastName'), email: v('email'), phone: v('phone'),
+      help, message: v('message'), source, page: window.location.href,
+    };
     setSending(true);
     setStatus({ type: '', msg: '' });
     try {
-      const res = await fetch(SITE.bitrixLeadUrl, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload),
-      });
-      const data = await res.json();
-      if (data?.result) {
+      // Email to info@landtrack.pk (public/api/lead.php) and the Bitrix24 lead go out together.
+      // The visitor sees success if either one gets through.
+      const post = (url, body) =>
+        fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
+          .then((r) => r.json())
+          .catch(() => null);
+      const [emailRes, crmRes] = await Promise.all([post(SITE.leadMailUrl, mail), post(SITE.bitrixLeadUrl, payload)]);
+      if (emailRes?.ok || crmRes?.result) {
         setStatus({ type: 'ok', msg: 'Thank you. Our team will contact you shortly.' });
         e.target.reset();
         setHelp(defaultHelp);
@@ -78,6 +88,7 @@ export default function LeadForm({ source = 'Website', defaultHelp = '', submitL
           {HELP_OPTIONS.map((o) => <option key={o}>{o}</option>)}
         </select>
       </div>
+      <div className="hp-field" aria-hidden="true"><label htmlFor={`${id}-ws`}>Website</label><input id={`${id}-ws`} name="website" tabIndex={-1} autoComplete="off" /></div>
       <div className="field"><label htmlFor={`${id}-ms`}>Your message</label><textarea id={`${id}-ms`} name="message" placeholder="Tell us the project name, the area and what you need help with" /></div>
       <button className="btn btn--navy btn--block" type="submit" disabled={sending}>{sending ? 'Sending…' : submitLabel}</button>
       <p className={`form-status${status.type ? ` is-${status.type}` : ''}`} role="status" aria-live="polite">{status.msg}</p>
