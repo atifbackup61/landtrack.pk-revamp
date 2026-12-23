@@ -9,6 +9,21 @@ import { LINKS } from '@/lib/site';
 /* ---------- Tabs (B2B / B2C) ---------- */
 export function Tabs({ tabs }) {
   const [active, setActive] = useState(0);
+  // A link such as /#seo-aeo-geo opens the tab that holds that card, then scrolls to it.
+  useEffect(() => {
+    const open = () => {
+      const id = decodeURIComponent(window.location.hash.slice(1));
+      const el = id ? document.getElementById(id) : null;
+      const panel = el?.closest('[role="tabpanel"]');
+      const i = panel ? tabs.findIndex((t) => `panel-${t.id}` === panel.id) : -1;
+      if (i < 0) return;
+      setActive(i);
+      requestAnimationFrame(() => el.scrollIntoView({ block: 'start' }));
+    };
+    open();
+    window.addEventListener('hashchange', open);
+    return () => window.removeEventListener('hashchange', open);
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps -- the tab list never changes
   return (
     <>
       <div className="tabs" role="tablist">

@@ -1,18 +1,17 @@
 import Link from 'next/link';
 import { Icon } from './Icons';
-import { SITE, SOCIAL, BRANDS } from '@/lib/site';
+import { SITE, SOCIAL, BRANDS, DIGITAL_SERVICES } from '@/lib/site';
 import { SERVICES } from '@/lib/services';
 
-// Footer "Services" column from the content file, mapped to service pages.
+// Footer "Real estate services" column: the B2B services that still have their own page.
+// Labels match the page names; a slug that has no page any more is dropped automatically.
 const FOOTER_SERVICES = [
-  ['Real estate marketing', 'real-estate-marketing'],
-  ['Lead generation', 'real-estate-lead-generation'],
-  ['CRM and WhatsApp CRM', 'real-estate-crm-whatsapp-crm'],
-  ['RealtorBot', 'realtorbot-ai-sales-assistant'],
-  ['Feasibility studies', 'feasibility-studies-market-intelligence'],
-  ['AR/VR tours', 'ar-vr-property-tours'],
-  ['REIT advisory', 'reit-advisory'],
-].filter(([, slug]) => SERVICES.some((s) => s.slug === slug));
+  ['Lead Generation', 'real-estate-lead-generation'],
+  // ['Feasibility Studies', 'feasibility-studies-market-intelligence'],
+  // ['RealtorBot (AI chatbot)', 'realtorbot-ai-sales-assistant'],
+  ['Legal Help', 'legal-help-property-transactions'],
+  ['REIT Advisory', 'reit-advisory'],
+].filter(([, slug]) => SERVICES.some((s) => s.slug === slug && !s.page));
 
 export default function Footer() {
   return (
@@ -29,10 +28,19 @@ export default function Footer() {
             </div>
           </div>
           <div>
-            <h2 className="footer__h">Services</h2>
+            <h2 className="footer__h">Real estate services</h2>
             <ul>
               {FOOTER_SERVICES.map(([label, slug]) => (
                 <li key={slug}><Link href={`/services/${slug}/`}>{label}</Link></li>
+              ))}
+              <li><Link className="footer__all" href="/services/">All services ›</Link></li>
+            </ul>
+          </div>
+          <div>
+            <h2 className="footer__h">Digital services</h2>
+            <ul>
+              {DIGITAL_SERVICES.map((d) => (
+                <li key={d.id}><Link href={d.page}>{d.menu}</Link></li>
               ))}
             </ul>
           </div>

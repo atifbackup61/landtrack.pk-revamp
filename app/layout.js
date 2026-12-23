@@ -64,7 +64,8 @@ const siteLd = { '@context': 'https://schema.org', '@type': 'WebSite', name: 'La
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`${poppins.variable} ${raleway.variable}`}>
+    // suppressHydrationWarning: the inline script below adds the "js" class before React loads.
+    <html lang="en" className={`${poppins.variable} ${raleway.variable}`} suppressHydrationWarning>
       <head>
         {/* Scroll animations only hide content when JavaScript is running. */}
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />

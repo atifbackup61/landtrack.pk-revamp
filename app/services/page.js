@@ -1,12 +1,13 @@
 import Link from 'next/link';
 import { PageHero, ContactSection, Clients, JsonLd, breadcrumbLd } from '@/components/Sections';
-import { SITE, B2C_CARDS } from '@/lib/site';
-import { SERVICES } from '@/lib/services';
+import { SITE, B2C_CARDS, DIGITAL_SERVICES } from '@/lib/site';
+import { SERVICES_WITH_PAGES as SERVICES } from '@/lib/services';
+import { SERVICE_PAGES } from '@/lib/service-pages';
 
 export const metadata = {
   title: 'PropTech Solutions & Real Estate Services in Pakistan',
   description:
-    'Real estate marketing, lead generation, WhatsApp CRM, RealtorBot, feasibility studies, AR/VR tours, legal help, tech zone consultation and REIT advisory from LandTrack.pk.',
+    'Real estate marketing, lead generation, WhatsApp CRM, RealtorBot, feasibility studies, legal help and REIT advisory from LandTrack.pk.',
   alternates: { canonical: '/services/' },
   openGraph: { url: '/services/' },
 };
@@ -22,7 +23,7 @@ export default function ServicesPage() {
           '@context': 'https://schema.org',
           '@type': 'ItemList',
           name: 'LandTrack.pk services',
-          itemListElement: SERVICES.map((s, i) => ({ '@type': 'ListItem', position: i + 1, name: s.name, url: `${SITE.url}/services/${s.slug}/` })),
+          itemListElement: [...SERVICES, ...SERVICE_PAGES].map((s, i) => ({ '@type': 'ListItem', position: i + 1, name: s.name, url: `${SITE.url}/services/${s.slug}/` })),
         }}
       />
       <PageHero
@@ -60,6 +61,28 @@ export default function ServicesPage() {
 
       <section className="section">
         <div className="container">
+          <div className="reveal" style={{ marginBottom: 36 }}>
+            <p className="eyebrow">Marketing, websites and apps</p>
+            <h2>Digital services</h2>
+            <p className="lead">Marketing, websites and apps for real estate businesses. Take one service or hand us all of it.</p>
+          </div>
+          <div className="cards">
+            {DIGITAL_SERVICES.map((d) => (
+              <div className="card reveal" key={d.id}>
+                <div className="card__img" style={{ background: 'var(--panel)' }}><img src={`/images/${d.img}`} alt={d.alt} style={{ objectFit: 'contain', padding: 18 }} loading="lazy" /></div>
+                <div className="card__body">
+                  <h3><Link href={d.page}>{d.title}</Link></h3>
+                  <p>{d.text}</p>
+                  <Link className="btn btn--orange btn--sm" href={d.page}>Learn more ›</Link>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section section--soft">
+        <div className="container">
           <div className="center reveal" style={{ marginBottom: 40 }}>
             <p className="eyebrow">For buyers and investors</p>
             <h2>Check the facts before you pay</h2>
@@ -82,7 +105,7 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      <section className="section section--soft">
+      <section className="section">
         <div className="container">
           <div className="center reveal" style={{ marginBottom: 48 }}>
             <p className="eyebrow">How we work</p>

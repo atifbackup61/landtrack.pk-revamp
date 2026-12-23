@@ -16,11 +16,16 @@ export const breadcrumbLd = (items) => ({
   itemListElement: items.map(([name, path], i) => ({ '@type': 'ListItem', position: i + 1, name, item: `${SITE.url}${path}` })),
 });
 
-export function PageHero({ title, text, crumbs, img, children }) {
+// `photo` keeps the right side of the image visible (service pages with real photos);
+// without it the image sits under a near-solid blue overlay.
+export function PageHero({ title, text, crumbs, img, photo, children }) {
+  const overlay = photo
+    ? 'linear-gradient(90deg, rgba(8,53,85,.94) 0%, rgba(8,53,85,.82) 42%, rgba(8,53,85,.25) 75%, rgba(8,53,85,.05) 100%)'
+    : 'linear-gradient(90deg, rgba(8,53,85,.95), rgba(18,117,187,.78))';
   return (
     <section
-      className="page-hero"
-      style={img ? { backgroundImage: `linear-gradient(90deg, rgba(8,53,85,.95), rgba(18,117,187,.78)), url('${img}')` } : undefined}
+      className={`page-hero${photo ? ' page-hero--photo' : ''}`}
+      style={img ? { backgroundImage: `${overlay}, url('${img}')` } : undefined}
     >
       <div className="container">
         <ol className="crumbs" aria-label="Breadcrumb">

@@ -6,9 +6,9 @@ import {
   Checklist, PostCard, ContactSection, Testimonials, Achievements, Clients, Brands, ConventionBand,
 } from '@/components/Sections';
 import {
-  SITE, LINKS, FEATURE_CARDS, WHO_WE_ARE, B2C_CARDS, CONVENTION, DIFFERENT, HOME_BLOG_CARDS,
+  SITE, LINKS, FEATURE_CARDS, WHO_WE_ARE, DIGITAL_SERVICES, B2C_CARDS, CONVENTION, DIFFERENT, HOME_BLOG_CARDS,
 } from '@/lib/site';
-import { SERVICES } from '@/lib/services';
+import { SERVICES, servicePath } from '@/lib/services';
 import { getAllPosts } from '@/lib/blog';
 
 export const metadata = {
@@ -31,7 +31,7 @@ function ServiceRow({ s }) {
   return (
     <article className="svc-row reveal">
       <div>
-        <h3 className="svc-row__title"><Link href={`/services/${s.slug}/`}>{s.name}</Link></h3>
+        <h3 className="svc-row__title"><Link href={servicePath(s)}>{s.name}</Link></h3>
         {s.poweredBy ? (
           <div className="svc-row__by">powered by <img src={`/images/${s.poweredBy.logo}`} alt={s.poweredBy.name} /></div>
         ) : <div style={{ height: 22 }} />}
@@ -86,7 +86,7 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* 5. Services (B2B and B2C tabs) */}
+      {/* 5. Services (B2B, Digital services and B2C tabs) */}
       <section className="section section--soft" id="services">
         <div className="container">
           <div className="reveal">
@@ -100,7 +100,33 @@ export default async function Home() {
                 content: (
                   <>
                     <p className="tab-intro">For builders, developers and brokerages: marketing, sales and real estate technology solutions from one team.</p>
-                    <div className="svc-rows">{SERVICES.map((s) => <ServiceRow key={s.slug} s={s} />)}</div>
+                    <div className="svc-rows">{SERVICES.filter((s) => !s.hideOnHome).map((s) => <ServiceRow key={s.slug} s={s} />)}</div>
+                  </>
+                ),
+              },
+              {
+                id: 'digital',
+                label: 'Digital services',
+                content: (
+                  <>
+                    <p className="tab-intro">Marketing, websites and apps for real estate businesses. Take one service or hand us all of it.</p>
+                    <div className="svc-rows">
+                      {DIGITAL_SERVICES.map((d) => (
+                        <article className="svc-row" id={d.id} key={d.id}>
+                          <div>
+                            <h3 className="svc-row__title"><Link href={d.page}>{d.title}</Link></h3>
+                            <div style={{ height: 22 }} />
+                            <p>{d.text}</p>
+                            {d.bullets && <ul className="svc-row__list">{d.bullets.map((b) => <li key={b}>{b}</li>)}</ul>}
+                            <div className="btn-row">
+                              <CardButton cta={d.cta} help={d.help} className="btn btn--orange" />
+                              <Link className="btn btn--outline-navy" href={d.page}>Learn more ›</Link>
+                            </div>
+                          </div>
+                          <div className="svc-row__media"><img src={`/images/${d.img}`} alt={d.alt} loading="lazy" /></div>
+                        </article>
+                      ))}
+                    </div>
                   </>
                 ),
               },

@@ -3,8 +3,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { Icon } from './Icons';
-import { SITE, LINKS } from '@/lib/site';
-import { SERVICES } from '@/lib/services';
+import { SITE, LINKS, DIGITAL_SERVICES, ECOSYSTEM } from '@/lib/site';
 
 const isExt = (h) => /^https?:/.test(h);
 
@@ -36,6 +35,9 @@ function Dropdown({ label, items, active, open, onToggle, onNavigate }) {
           <li key={href}>
             {isExt(href) ? (
               <a href={href} target="_blank" rel="noopener">{text}</a>
+            ) : href.startsWith('/#') ? (
+              // Plain link so the browser jumps to the card (and opens its tab) on the home page.
+              <a href={href} onClick={onNavigate}>{text}</a>
             ) : (
               <Link href={href} onClick={onNavigate}>{text}</Link>
             )}
@@ -51,7 +53,7 @@ export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [openDd, setOpenDd] = useState(null);
 
-  const close = () => {
+  const close = () => { 
     setMenuOpen(false);
     setOpenDd(null);
   };
@@ -104,22 +106,22 @@ export default function Header() {
               open={openDd === 'services'}
               onToggle={() => toggle('services')}
               onNavigate={close}
-              items={[['/services/', 'All services'], ...SERVICES.map((s) => [`/services/${s.slug}/`, s.short])]}
+              items={[...DIGITAL_SERVICES.map((d) => [d.page, d.menu]), ['/services/', 'All services']]}
             />
-            <NavLink href="/about-us/#why-us">Why Us</NavLink>
-            <NavLink href={LINKS.platform}>Platform</NavLink>
+            {/* <NavLink href="/about-us/#why-us">Why Us</NavLink> */}
+            {/* <NavLink href={LINKS.platform}>Platform</NavLink> */}
             <Dropdown
               label="Events"
               open={openDd === 'events'}
               onToggle={() => toggle('events')}
-              items={[[LINKS.clubWhatsapp, 'PropTech Club'], [LINKS.convention, 'PropTech Convention']]}
+              items={[['https://proptechclub.org', 'PropTech Club'], [LINKS.convention, 'PropTech Convention']]}
             />
             <Dropdown
-              label="Products"
+              label="Our Ecosystem"
               open={openDd === 'products'}
               onToggle={() => toggle('products')}
               onNavigate={close}
-              items={[['/services/realtorbot-ai-sales-assistant/', 'RealtorBot (AI chatbot)']]}
+              items={ECOSYSTEM}
             />
             <NavLink href="/blog/" active={is('/blog')}>Blogs</NavLink>
             <NavLink href="/contact/" active={is('/contact')}>Contact</NavLink>

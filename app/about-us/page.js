@@ -4,7 +4,8 @@ import {
   PageHero, Checklist, Testimonials, Achievements, Clients, Brands, ConventionBand, CtaBanner, JsonLd, breadcrumbLd,
 } from '@/components/Sections';
 import { WHO_WE_ARE, DIFFERENT, CONVENTION, LINKS } from '@/lib/site';
-import { SERVICES } from '@/lib/services';
+import { SERVICES_WITH_PAGES } from '@/lib/services';
+import { SERVICE_PAGES } from '@/lib/service-pages';
 
 export const metadata = {
   title: 'About Us: PropTech Company in Pakistan Since 2018',
@@ -67,7 +68,7 @@ export default function AboutPage() {
             </div>
           </div>
           <div className="center" style={{ marginTop: 36 }}>
-            <Link className="btn btn--outline-navy" href="/services/">See all {SERVICES.length} services ›</Link>
+            <Link className="btn btn--outline-navy" href="/services/">See all {SERVICES_WITH_PAGES.length + SERVICE_PAGES.length} services ›</Link>
           </div>
         </div>
       </section>

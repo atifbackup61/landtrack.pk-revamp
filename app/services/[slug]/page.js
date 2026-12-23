@@ -3,16 +3,27 @@ import { notFound } from 'next/navigation';
 import { Icon } from '@/components/Icons';
 import { PageHero, ContactSection, Checklist, JsonLd, breadcrumbLd } from '@/components/Sections';
 import { SITE } from '@/lib/site';
-import { SERVICES, getService } from '@/lib/services';
+import { SERVICES_WITH_PAGES, getService } from '@/lib/services';
+import { SERVICE_PAGES, getServicePage } from '@/lib/service-pages';
+import ServiceArticle from '@/components/ServiceArticle';
 
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return SERVICES.map((s) => ({ slug: s.slug }));
+  return [...SERVICES_WITH_PAGES, ...SERVICE_PAGES].map((s) => ({ slug: s.slug }));
 }
 
 export async function generateMetadata({ params }) {
   const { slug } = await params;
+  const p = getServicePage(slug);
+  if (p) {
+    return {
+      title: { absolute: p.title },
+      description: p.description,
+      alternates: { canonical: `/services/${p.slug}/` },
+      openGraph: { url: `/services/${p.slug}/`, title: p.title, description: p.description, images: [{ url: `/images/${p.hero[0]}`, alt: p.hero[1] }] },
+    };
+  }
   const s = getService(slug);
   if (!s) return {};
   const description = s.heroText.length > 158 ? s.heroText.slice(0, 155).replace(/\s+\S*$/, '') + '…' : s.heroText;
@@ -26,9 +37,11 @@ export async function generateMetadata({ params }) {
 
 export default async function ServicePage({ params }) {
   const { slug } = await params;
+  const p = getServicePage(slug);
+  if (p) return <ServiceArticle p={p} />;
   const s = getService(slug);
   if (!s) notFound();
-  const others = SERVICES.filter((x) => x.slug !== s.slug).slice(0, 3);
+  const others = SERVICES_WITH_PAGES.filter((x) => x.slug !== s.slug).slice(0, 3);
   const url = `/services/${s.slug}/`;
 
   return (
