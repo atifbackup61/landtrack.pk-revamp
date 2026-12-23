@@ -2,3 +2,5 @@ node_modules/
 .next/
 out/
 .cache/
+# Zipped builds made for uploading to the server
+*.zip
