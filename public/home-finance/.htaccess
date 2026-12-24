@@ -1,0 +1,4 @@
+# Block direct web access to the SMTP credentials file (send.php still reads it from disk)
+<Files "mail-config.php">
+    Require all denied
+</Files>

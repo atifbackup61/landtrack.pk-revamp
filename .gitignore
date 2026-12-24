@@ -8,3 +8,6 @@ out/
 # SMTP password files (never commit)
 smtp-config.php
 landtrack-smtp.php
+
+# Home Finance page: SMTP password (keep on disk, never commit)
+public/home-finance/mail-config.php
