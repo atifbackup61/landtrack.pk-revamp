@@ -67,7 +67,7 @@ export function PostCard({ post, title, text, headingLevel = 3 }) {
   );
 }
 
-export function ContactSection({ source, defaultHelp, eyebrow = 'Talk to our team', title = 'Tell us about your project', text }) {
+export function ContactSection({ source, defaultHelp, eyebrow = 'Talk to our team', title = 'Tell us about your project', text, submitLabel, children }) {
   return (
     <section className="section" id="contact">
       <div className="container form-split">
@@ -82,9 +82,10 @@ export function ContactSection({ source, defaultHelp, eyebrow = 'Talk to our tea
             <li><Icon name="mail" /><a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
             <li><Icon name="pin" /><span>{SITE.address}</span></li>
           </ul>
+          {children}
         </div>
         <div className="reveal form-card">
-          <LeadForm source={source} defaultHelp={defaultHelp} />
+          <LeadForm source={source} defaultHelp={defaultHelp} {...(submitLabel ? { submitLabel } : {})} />
         </div>
       </div>
     </section>

@@ -41,10 +41,18 @@ export default function HeroSlider() {
               <div>
                 <Heading className="hero__title">{s.headline}</Heading>
                 <p className="hero__text">{s.text}</p>
-                <div className="btn-row">
-                  <Link className="btn btn--outline-orange" href={s.cta[1]} tabIndex={idx === i ? 0 : -1}>{s.cta[0]}</Link>
-                  <a className="btn btn--orange" href={SITE.phoneHref} tabIndex={idx === i ? 0 : -1}>Call now</a>
-                </div>
+                {s.cta2 ? (
+                  <div className="btn-row">
+                    <a className="btn btn--orange" href={s.cta[1]} tabIndex={idx === i ? 0 : -1}>{s.cta[0]}</a>
+                    <Link className="btn btn--outline-orange" href={s.cta2[1]} tabIndex={idx === i ? 0 : -1}>{s.cta2[0]}</Link>
+                  </div>
+                ) : (
+                  <div className="btn-row">
+                    <Link className="btn btn--outline-orange" href={s.cta[1]} tabIndex={idx === i ? 0 : -1}>{s.cta[0]}</Link>
+                    <a className="btn btn--orange" href={SITE.phoneHref} tabIndex={idx === i ? 0 : -1}>Call now</a>
+                  </div>
+                )}
+                {s.trust && <p className="hero__trust">{s.trust}</p>}
               </div>
               <img className="hero__art" src={`/images/${s.img}`} alt={s.alt} width="380" height="380" loading={idx === 0 ? 'eager' : 'lazy'} fetchPriority={idx === 0 ? 'high' : undefined} />
             </div>
