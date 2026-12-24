@@ -45,19 +45,22 @@ export default function LeadForm({ source = 'Website', defaultHelp = '', submitL
       return;
     }
     const name = `${v('firstName')} ${v('lastName')}`;
-    // Web3Forms emails this to the address the key was made with (info@landtrack.pk).
+    // EmailJS fills the template's {{variables}} with these and emails info@landtrack.pk.
+    const ej = SITE.emailjs;
     const mail = {
-      access_key: SITE.web3formsKey,
-      subject: `Website enquiry: ${help || source} (${name})`,
-      from_name: 'LandTrack.pk Website',
-      replyto: v('email'),
-      Name: name,
-      Email: v('email'),
-      Phone: v('phone'),
-      'Needs help with': help || '-',
-      Message: v('message') || '-',
-      Form: source,
-      Page: window.location.href,
+      service_id: ej.serviceId,
+      template_id: ej.templateId,
+      user_id: ej.publicKey,
+      template_params: {
+        subject: `Website enquiry: ${help || source} (${name})`,
+        name,
+        email: v('email'),
+        phone: v('phone'),
+        help: help || '-',
+        message: v('message') || '-',
+        form: source,
+        page: window.location.href,
+      },
     };
     setSending(true);
     setStatus({ type: '', msg: '' });
@@ -65,14 +68,13 @@ export default function LeadForm({ source = 'Website', defaultHelp = '', submitL
       // The email and the Bitrix24 lead go out together, straight from the browser.
       // The visitor sees success if either one gets through.
       const post = (url, body) =>
-        fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(body) })
-          .then((r) => r.json())
-          .catch(() => null);
-      const [emailRes, crmRes] = await Promise.all([
-        SITE.web3formsKey ? post('https://api.web3forms.com/submit', mail) : null,
-        post(SITE.bitrixLeadUrl, payload),
-      ]);
-      if (emailRes?.success || crmRes?.result) {
+        fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+      const sendEmail = ej.serviceId && ej.templateId && ej.publicKey
+        ? post('https://api.emailjs.com/api/v1.0/email/send', mail).then((r) => r.ok).catch(() => false)
+        : Promise.resolve(false);
+      const sendCrm = post(SITE.bitrixLeadUrl, payload).then((r) => r.json()).then((d) => !!d?.result).catch(() => false);
+      const [emailOk, crmOk] = await Promise.all([sendEmail, sendCrm]);
+      if (emailOk || crmOk) {
         setStatus({ type: 'ok', msg: 'Thank you. Our team will contact you shortly.' });
         e.target.reset();
         setHelp(defaultHelp);
