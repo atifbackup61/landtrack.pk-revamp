@@ -44,21 +44,35 @@ export default function LeadForm({ source = 'Website', defaultHelp = '', submitL
       setStatus({ type: 'ok', msg: 'Thank you. Our team will contact you shortly.' });
       return;
     }
+    const name = `${v('firstName')} ${v('lastName')}`;
+    // Web3Forms emails this to the address the key was made with (info@landtrack.pk).
     const mail = {
-      firstName: v('firstName'), lastName: v('lastName'), email: v('email'), phone: v('phone'),
-      help, message: v('message'), source, page: window.location.href,
+      access_key: SITE.web3formsKey,
+      subject: `Website enquiry: ${help || source} (${name})`,
+      from_name: 'LandTrack.pk Website',
+      replyto: v('email'),
+      Name: name,
+      Email: v('email'),
+      Phone: v('phone'),
+      'Needs help with': help || '-',
+      Message: v('message') || '-',
+      Form: source,
+      Page: window.location.href,
     };
     setSending(true);
     setStatus({ type: '', msg: '' });
     try {
-      // Email to info@landtrack.pk (public/api/lead.php) and the Bitrix24 lead go out together.
+      // The email and the Bitrix24 lead go out together, straight from the browser.
       // The visitor sees success if either one gets through.
       const post = (url, body) =>
-        fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
+        fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(body) })
           .then((r) => r.json())
           .catch(() => null);
-      const [emailRes, crmRes] = await Promise.all([post(SITE.leadMailUrl, mail), post(SITE.bitrixLeadUrl, payload)]);
-      if (emailRes?.ok || crmRes?.result) {
+      const [emailRes, crmRes] = await Promise.all([
+        SITE.web3formsKey ? post('https://api.web3forms.com/submit', mail) : null,
+        post(SITE.bitrixLeadUrl, payload),
+      ]);
+      if (emailRes?.success || crmRes?.result) {
         setStatus({ type: 'ok', msg: 'Thank you. Our team will contact you shortly.' });
         e.target.reset();
         setHelp(defaultHelp);
